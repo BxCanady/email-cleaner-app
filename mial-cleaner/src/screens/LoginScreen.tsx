@@ -1,173 +1,59 @@
 import React from 'react';
-import { View, Text, TextInput, TouchableOpacity, StyleSheet } from 'react-native';
-import { useState } from 'react';
+import {
+  SafeAreaView,
+  StatusBar,
+  View,
+  Text,
+  ImageBackground,
+  TouchableOpacity,
+  Alert,
+} from 'react-native';
 
 export default function LoginScreen() {
-  const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
-  const [keepSignedIn, setKeepSignedIn] = useState(true);
+  const handleGoogleLogin = () => {
+    Alert.alert('Google Sign-In', 'This will trigger Appwrite OAuth2 flow.');
+  };
 
   return (
-    <View style={styles.container}>
-      <Text style={styles.title}>Login</Text>
-      <Text style={styles.subtitle}>Welcome back to Email Cleaner</Text>
-
-      {/* Email Input */}
-      <Text style={styles.label}>Email Address</Text>
-      <TextInput
-        style={styles.input}
-        placeholder="hello@example.com"
-        value={email}
-        onChangeText={setEmail}
-        keyboardType="email-address"
-        autoCapitalize="none"
-        placeholderTextColor="#9CA3AF"
-      />
-
-      {/* Password Input */}
-      <Text style={styles.label}>Password</Text>
-      <TextInput
-        style={styles.inputSmallMargin}
-        placeholder="••••••••"
-        value={password}
-        onChangeText={setPassword}
-        secureTextEntry
-        placeholderTextColor="#9CA3AF"
-      />
-      <Text style={styles.forgot}>Forgot Password?</Text>
-
-      {/* Keep Me Signed In */}
-      <TouchableOpacity
-        style={styles.checkboxRow}
-        onPress={() => setKeepSignedIn(!keepSignedIn)}
+    <SafeAreaView className="flex-1 bg-mailvac-blue">
+      <StatusBar barStyle="light-content" />
+      <ImageBackground
+        source={require('../../assets/logo1.png')}
+        className="flex-1"
+        resizeMode="cover"
       >
-        <View
-          style={[
-            styles.checkbox,
-            keepSignedIn ? styles.checkboxChecked : styles.checkboxUnchecked,
-          ]}
-        />
-        <Text style={styles.checkboxLabel}>Keep me signed in</Text>
-      </TouchableOpacity>
+        <View className="absolute inset-0 bg-mailvac-blue/40" />
+        <View className="flex-1 justify-center items-center px-6">
+          <View className="bg-white/95 p-6 rounded-2xl w-11/12 max-w-md shadow-lg">
+            <Text className="text-2xl font-bold mb-2 text-mailvac-text text-center">
+              Welcome to MailVac
+            </Text>
+            <Text className="text-sm text-mailvac-text/70 mb-6 text-center">
+              Clean your inbox faster — preview, bulk-archive, and unsubscribe with one tap.
+            </Text>
 
-      {/* Login Button */}
-      <TouchableOpacity style={styles.loginButton}>
-        <Text style={styles.loginButtonText}>Login</Text>
-      </TouchableOpacity>
+            <TouchableOpacity
+              onPress={handleGoogleLogin}
+              className="bg-mailvac-accent px-6 py-3 rounded-full mb-3 shadow"
+              activeOpacity={0.9}
+            >
+              <Text className="text-mailvac-white text-center font-semibold">
+                Continue with Google
+              </Text>
+            </TouchableOpacity>
 
-      {/* Google Login */}
-      <Text style={styles.orText}>or sign in with</Text>
-      <TouchableOpacity style={styles.googleButton}>
-        <Text style={styles.googleButtonText}>Continue with Google</Text>
-      </TouchableOpacity>
+            <TouchableOpacity className="border border-mailvac-accent px-6 py-3 rounded-full">
+              <Text className="text-mailvac-accent text-center font-semibold">
+                Sign Up
+              </Text>
+            </TouchableOpacity>
+          </View>
 
-      {/* Create Account */}
-      <Text style={styles.createAccount}>Create an account</Text>
-    </View>
+          <Text className="text-xs text-mailvac-white/85 mt-6 text-center px-4">
+            By continuing you agree to our Terms of Service and Privacy Policy.
+          </Text>
+        </View>
+      </ImageBackground>
+    </SafeAreaView>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    justifyContent: 'center',
-    paddingHorizontal: 24, // px-6 ~ 24
-    backgroundColor: '#FFFFFF',
-  },
-  title: {
-    fontSize: 24, // text-2xl
-    fontWeight: '700',
-    marginBottom: 8,
-    color: '#1F2937', // gray-800
-  },
-  subtitle: {
-    fontSize: 16, // text-base
-    color: '#6B7280', // gray-500
-    marginBottom: 24,
-  },
-  label: {
-    fontSize: 14, // text-sm
-    color: '#4B5563', // gray-600
-    marginBottom: 4,
-  },
-  input: {
-    borderWidth: 1,
-    borderColor: '#D1D5DB', // gray-300
-    borderRadius: 6,
-    paddingHorizontal: 16,
-    paddingVertical: 8,
-    marginBottom: 16,
-    color: '#111827',
-  },
-  inputSmallMargin: {
-    borderWidth: 1,
-    borderColor: '#D1D5DB',
-    borderRadius: 6,
-    paddingHorizontal: 16,
-    paddingVertical: 8,
-    marginBottom: 8,
-    color: '#111827',
-  },
-  forgot: {
-    fontSize: 12, // text-xs
-    color: '#3B82F6', // blue-500
-    marginBottom: 16,
-  },
-  checkboxRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    marginBottom: 24,
-  },
-  checkbox: {
-    width: 16,
-    height: 16,
-    marginRight: 8,
-    borderRadius: 4,
-    borderWidth: 1,
-    borderColor: '#D1D5DB',
-  },
-  checkboxChecked: {
-    backgroundColor: '#3B82F6',
-  },
-  checkboxUnchecked: {
-    backgroundColor: '#FFFFFF',
-  },
-  checkboxLabel: {
-    fontSize: 14,
-    color: '#374151', // gray-700
-  },
-  loginButton: {
-    backgroundColor: '#3B82F6',
-    paddingVertical: 12,
-    borderRadius: 6,
-    marginBottom: 16,
-  },
-  loginButtonText: {
-    color: '#FFFFFF',
-    textAlign: 'center',
-    fontWeight: '600',
-  },
-  orText: {
-    textAlign: 'center',
-    color: '#6B7280',
-    marginBottom: 8,
-  },
-  googleButton: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    borderWidth: 1,
-    borderColor: '#D1D5DB',
-    paddingVertical: 12,
-    borderRadius: 6,
-    marginBottom: 24,
-  },
-  googleButtonText: {
-    color: '#374151',
-    fontWeight: '500',
-  },
-  createAccount: {
-    textAlign: 'center',
-    color: '#3B82F6',
-  },
-});
